@@ -11,3 +11,10 @@ FIGURES_DIR = RESULTS_DIR / "figures"
 # --- Dataset -----------------------------------------------------------
 KAGGLE_DATASET = "mdsultanulislamovi/phishing-website-detection-datasets"
 DATASET_FILE = "dataset3.csv"
+TARGET = "status"
+DROP_COLUMNS = ["url"]  # unique text; 
+LABEL_MAP = {"legitimate": 0, "phishing": 1}
+
+# --- Experiment settings -----------------------------------------------
+TEST_SIZE = 0.2
+RANDOM_STATE = 42
