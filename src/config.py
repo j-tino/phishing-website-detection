@@ -7,6 +7,7 @@ RAW_DIR = ROOT_DIR / "data" / "raw"
 PROCESSED_DIR = ROOT_DIR / "data" / "processed"
 RESULTS_DIR = ROOT_DIR / "results"
 FIGURES_DIR = RESULTS_DIR / "figures"
+MODELS_DIR = ROOT_DIR / "models"
 
 # --- Dataset -----------------------------------------------------------
 KAGGLE_DATASET = "mdsultanulislamovi/phishing-website-detection-datasets"
