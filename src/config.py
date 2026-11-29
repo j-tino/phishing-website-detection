@@ -15,6 +15,7 @@ DATASET_FILE = "dataset3.csv"
 TARGET = "status"
 DROP_COLUMNS = ["url"]  # unique text; 
 LABEL_MAP = {"legitimate": 0, "phishing": 1}
+CLASS_NAMES = ["Legitimate", "Phishing"]
 
 # --- Experiment settings -----------------------------------------------
 TEST_SIZE = 0.2
