@@ -8,6 +8,14 @@ import matplotlib.pyplot as plt
 
 from . import config
 from .data import load_raw_data
+from .evaluate import (
+    cross_validate_models,
+    evaluate_models,
+    plot_confusion_matrices,
+    plot_feature_importance,
+    summarize_cv,
+)
+from .models import build_models
 from .preprocess import clean_data, split_data, split_features_target
 from .models import build_models
 from .evaluate import evaluate_models, plot_confusion_matrices, plot_feature_importance
@@ -55,7 +63,16 @@ def main() -> None:
         save_path=config.FIGURES_DIR / "feature_importance.png",
     )
     plt.close("all")
-    print(f"\nSaved metrics and figures to {config.RESULTS_DIR}")
+
+    # 4. Cross-validation (training data only; the test set stays untouched)
+    folds = cross_validate_models(build_models(), X_train, y_train)
+    folds.round(4).to_csv(config.RESULTS_DIR / "cv_folds.csv", index=False)
+    cv_summary = summarize_cv(folds)
+    cv_summary.to_csv(config.RESULTS_DIR / "cv_summary.csv", index_label="Model")
+    print("\n5-fold cross-validation (mean ± std):\n", cv_summary)
+
+    print(f"\nSaved metrics, figures and cross-validation results to {config.RESULTS_DIR}")
+
 
 if __name__ == "__main__":
     main()

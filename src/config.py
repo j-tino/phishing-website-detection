@@ -16,6 +16,12 @@ TARGET = "status"
 DROP_COLUMNS = ["url"]  # unique text; 
 LABEL_MAP = {"legitimate": 0, "phishing": 1}
 CLASS_NAMES = ["Legitimate", "Phishing"]
+CV_SCORING = {
+    "Accuracy": "accuracy",
+    "Precision": "precision",
+    "Recall": "recall",
+    "F1-score": "f1",
+}
 
 # --- Experiment settings -----------------------------------------------
 TEST_SIZE = 0.2

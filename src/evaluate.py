@@ -9,6 +9,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
+from sklearn.model_selection import StratifiedKFold, cross_validate
 
 from . import config
 
@@ -65,3 +66,29 @@ def plot_feature_importance(rf_model, feature_names, top_n: int = 15, save_path=
     if save_path:
         fig.savefig(save_path, dpi=150, bbox_inches="tight")
     return fig
+
+def cross_validate_models(models: dict, X, y, n_splits: int = 5) -> pd.DataFrame:
+    """Stratified k-fold cross-validation; returns one row per model and fold.
+
+    Every model is scored on exactly the same folds (fixed random_state), so
+    the comparison between models is fair. Pipelines refit their scaler on the
+    training folds only, so there is no leakage.
+    """
+    cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=config.RANDOM_STATE)
+    rows = []
+    for name, model in models.items():
+        scores = cross_validate(model, X, y, cv=cv, scoring=config.CV_SCORING)
+        for fold in range(n_splits):
+            row = {"Model": name, "Fold": fold + 1}
+            for metric in config.CV_SCORING:
+                row[metric] = scores[f"test_{metric}"][fold]
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def summarize_cv(folds: pd.DataFrame) -> pd.DataFrame:
+    """Turn per-fold scores into a 'mean ± std' table, one row per model."""
+    grouped = folds.groupby("Model", sort=False)[list(config.CV_SCORING)]
+    mean, std = grouped.mean(), grouped.std()
+    fmt = lambda col: col.map("{:.4f}".format)
+    return mean.apply(fmt) + " ± " + std.apply(fmt)
