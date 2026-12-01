@@ -1,0 +1,22 @@
+Feature set,Model,Features,CV accuracy,CV std,Test accuracy,Test recall,Test F1
+All features,Logistic Regression,87,0.9467,0.009,0.9361,0.9326,0.9359
+All features,SVM,87,0.9572,0.0071,0.9541,0.9501,0.9539
+All features,Random Forest,87,0.9648,0.0072,0.9593,0.9641,0.9595
+URL only,Logistic Regression,56,0.8475,0.009,0.8465,0.8171,0.8418
+URL only,SVM,56,0.8867,0.0062,0.8955,0.8968,0.8956
+URL only,Random Forest,56,0.9076,0.007,0.9103,0.9125,0.9105
+Content only,Logistic Regression,24,0.7768,0.0094,0.7756,0.8338,0.7879
+Content only,SVM,24,0.8462,0.0104,0.8451,0.8591,0.8473
+Content only,Random Forest,24,0.8871,0.0093,0.9051,0.8994,0.9045
+External only,Logistic Regression,7,0.8734,0.0071,0.8578,0.8749,0.8602
+External only,SVM,7,0.9006,0.0103,0.8841,0.916,0.8877
+External only,Random Forest,7,0.9399,0.0079,0.9366,0.9396,0.9368
+Without URL,Logistic Regression,31,0.9062,0.0078,0.8906,0.9011,0.8918
+Without URL,SVM,31,0.9335,0.0094,0.9239,0.9239,0.9239
+Without URL,Random Forest,31,0.9487,0.0103,0.9484,0.9458,0.9482
+Without content,Logistic Regression,63,0.939,0.0087,0.9291,0.9291,0.9291
+Without content,SVM,63,0.9525,0.0086,0.9536,0.9563,0.9538
+Without content,Random Forest,63,0.9631,0.0088,0.9624,0.9659,0.9625
+Without external,Logistic Regression,80,0.8968,0.0125,0.8981,0.8906,0.8973
+Without external,SVM,80,0.9251,0.0064,0.9326,0.9256,0.9322
+Without external,Random Forest,80,0.9333,0.0079,0.9418,0.9361,0.9415
