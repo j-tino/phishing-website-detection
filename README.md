@@ -63,35 +63,88 @@ Random Forest scores best overall and has the highest recall, which matters most
 | SVM                 | 0.9572 ± 0.0071      | 0.9572 ± 0.0072      |
 | Random Forest       | 0.9648 ± 0.0072      | 0.9647 ± 0.0072      |
 
-## How to run
+## How to Run
+
+### Requirements
+
+- Python 3.x (tested with Python 3.14)
+- pip
+- Git
+- Internet connection for the first run (to download the dataset)
+
+A virtual environment is recommended to keep project dependencies isolated.
+
+### 1. Clone the repository and install dependencies
 
 ```bash
 git clone https://github.com/j-tino/phishing-website-detection.git
 cd phishing-website-detection
+
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+```bash
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install the required dependencies:
+
+```bash
 pip install -r requirements.txt
 ```
 
-**Option A – run the full pipeline from the command line**
+Run all commands from the project root directory.
+
+### 2. Run the project
+
+There are two ways to execute the project:
+
+**Option A – Run the full pipeline from the command line (Recommended)**
 
 ```bash
 python -m src.train
 ```
 
-This downloads the data (if needed), trains all models, and writes:
-- `results/metrics.csv`: the comparison table
-- `results/cv_folds.csv` and `results/cv_summary.csv`: cross-validation scores
-- `results/figures/`: confusion matrices and feature importance
-- `models/*.joblib`: the trained models
-- `data/processed/phishing_clean.csv`: the cleaned dataset
+This downloads the dataset (if needed), preprocesses the data, trains all three models, performs evaluation and cross-validation, and generates the following outputs:
 
-**Option B – step through the notebooks**
+- `results/metrics.csv`: Model comparison results
+- `results/cv_folds.csv` and `results/cv_summary.csv`: Cross-validation scores
+- `results/figures/`: Confusion matrices and feature importance plots
+- `models/*.joblib`: Trained models
+- `data/processed/phishing_clean.csv`: Cleaned dataset
 
-1. `notebooks/01_data_inspection.ipynb`: explore the data
-2. `notebooks/02_eda.ipynb`: examining and visualizing of data
-3. `notebooks/03_modeling.ipynb`: train and compare the models
-4. `notebooks/04_error_analysis_and_ablation.ipynb`: analyse the models' mistakes and run the feature-group ablation (takes a few minutes; writes `results/ablation.csv` and `results/figures/ablation_f1.png`)
+**Option B – Step through the notebooks**
 
-> The Kaggle download uses `kagglehub`. If it asks for credentials, see the [kagglehub docs](https://github.com/Kaggle/kagglehub#authenticate). Alternatively, download `dataset3.csv` manually and place it in `data/raw/`.
+The notebooks can be executed using Jupyter Notebook or an IDE that supports Jupyter notebooks (such as VS Code with the Python and Jupyter extensions).
+
+To use Jupyter Notebook, run:
+
+```bash
+jupyter notebook
+```
+
+Open the `notebooks/` directory and execute the notebooks in the following order:
+
+1. `01_data_inspection.ipynb`: Explore and inspect the dataset.
+2. `02_eda.ipynb`: Perform exploratory data analysis and visualizations.
+3. `03_modeling.ipynb`: Train and compare the models.
+4. `04_error_analysis_and_ablation.ipynb`: Analyze model errors and perform feature-group ablation. This notebook takes a few minutes to complete and generates `results/ablation.csv` and `results/figures/ablation_f1.png`.
+
+The notebooks include previously generated outputs for reference, allowing results to be reviewed without executing them. To reproduce the results, execute the cells sequentially or use **Run All**. Existing outputs do not prevent the notebooks from being executed again. You may clear the outputs before running if you want to distinguish newly generated results.
+
+### 3. Dataset download
+
+The dataset is downloaded automatically using `kagglehub` during the first run and stored in `data/raw/`.
+
+If Kaggle requests authentication, refer to the [kagglehub authentication documentation](https://github.com/Kaggle/kagglehub#authenticate).
+
+Alternatively, download `dataset3.csv` manually from the [Kaggle dataset page](https://www.kaggle.com/datasets/mdsultanulislamovi/phishing-website-detection-datasets) and place it in `data/raw/`.
 
 ## Project structure
 
